@@ -1,0 +1,62 @@
+{
+  "status": "planning source fingerprint; not project adoption",
+  "captured_at": "2026-09-07",
+  "source_root": "C:\\Alex\\Self\\projects\\AI-assisted_System_Design_and_Agent_Memory_Kit-harness",
+  "base_branch": "new_version",
+  "base_commit": "6e6ccbde76d329cfc275ee33bacb7e428cc02be3",
+  "working_tree_changes_required": true,
+  "files": [
+    {
+      "path": "Agent Kit/kit/ACTION_INTENT_CONTRACT.md",
+      "sha256": "b5328fd43727e8406c1c9dd745d3515f2ec81017fabae96a71a9e427fefd5191"
+    },
+    {
+      "path": "Agent Kit/kit/PROJECT_GROUNDING_CONTRACT.md",
+      "sha256": "ecbef2d3adbaccbb4d6b7733b413fd10c1cdbfbd22fbe8a1287fd22f4c13978b"
+    },
+    {
+      "path": "Agent Kit/kit/PLATFORM_CONTEXT_COMPACTION_BOUNDARY.md",
+      "sha256": "03d007c162bc62fbd7c5a25d609a58d939a661dd1e00f048dbee53f2649fa9f2"
+    },
+    {
+      "path": "Agent Kit/kit/ADOPTION_PROFILES.md",
+      "sha256": "b87e634812dff699ab09389087cc201bec6c322ea541dd83ddffa0fb40fe79f4"
+    },
+    {
+      "path": "Agent Kit/kit/AGENTS.md_TEMPLATE.md",
+      "sha256": "22746e69d05927f104a943abcf8d84ce386645528a9349eb2993965fc1d8370d"
+    },
+    {
+      "path": "Agent Kit/kit/CONTEXT_BUDGET_POLICY_TEMPLATE.yaml",
+      "sha256": "ead3dd0b8a4cc0ddda6b440b996cd98ac8f1902fc07a608b591a32050080a079"
+    },
+    {
+      "path": "Agent Kit/kit/CONTEXT_BUDGET_AND_PROGRESSIVE_DISCLOSURE_GUIDE.md",
+      "sha256": "be9b1a573e1a6eab1a40ed7e706840f9ac234c5226f100daf1191f78fdbd90d9"
+    },
+    {
+      "path": "Agent Kit/kit/tools/context_budget_audit.py",
+      "sha256": "12826210f950624fc43f9200f34764265f9d2e79d4e8c90bfe15782f19f85358"
+    },
+    {
+      "path": "Agent Kit/kit/eval_suite/HARNESS_EVAL_PROTOCOL.md",
+      "sha256": "a7dff8879f845c57829c315b8568d6b90e4f0b469af08dd45877374cce9f9c88"
+    },
+    {
+      "path": "Agent Kit/kit/eval_suite/harness_behavior_eval_cases.yaml",
+      "sha256": "fe166384d581f7e2a520a6710ccaa26939335ca5bab4913ad44608b6ae2368d0"
+    },
+    {
+      "path": "docs/harness/gis-rollout.md",
+      "sha256": "fcd0ec40b045516c2af119d069d69df6ffa9b225288dc14b8284f6ee74697f9d"
+    },
+    {
+      "path": "docs/harness/gis-budget.json",
+      "sha256": "792d0b4ea76aa0b9da0e937a7b5aa4c1092193f5d25343b0fe5a782f198e14c6"
+    },
+    {
+      "path": "docs/harness/model-evaluation.json",
+      "sha256": "6bc9bce1c0907fb148d19115defcc8f7fa041f0f52b3c00b375ee8a7a49f8439"
+    }
+  ]
+}

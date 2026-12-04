@@ -17,6 +17,10 @@ The package is designed for owners who want high control over AI-assisted work. 
 
 Repository context routing is indexed in [`docs/project_map/context_index.yaml`](docs/project_map/context_index.yaml); it is secondary navigation, not project truth.
 
+Planned Kit maintenance: [GPT-5.6 / GPT-6 harness implementation plan](docs/plans/harness_gpt56_gpt6_implementation_plan.md)
+and [new-context goal](docs/plans/harness_gpt56_gpt6_new_context_goal.md).
+These are planning artifacts, not an applied release or project adoption.
+
 ---
 
 ## Core idea
