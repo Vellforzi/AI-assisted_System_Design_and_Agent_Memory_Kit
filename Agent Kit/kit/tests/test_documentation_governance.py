@@ -1,13 +1,18 @@
 """Dependency-free black-box integration tests for documentation governance."""
 from __future__ import annotations
 
+from contextlib import redirect_stdout
+from datetime import date, timedelta
+from io import StringIO
 import json
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 KIT = Path(__file__).resolve().parents[1]
@@ -36,6 +41,20 @@ def run_harness(root: Path, *arguments: str) -> subprocess.CompletedProcess[str]
     )
 
 
+def check_on(root: Path, as_of: date) -> tuple[int, str]:
+    """Run the same CLI entry point with a fixed date for its freshness check."""
+    class FixedDate(date):
+        @classmethod
+        def today(cls):
+            return as_of
+
+    main = runpy.run_path(str(CLI))["main"]
+    output = StringIO()
+    with patch("datetime.date", FixedDate), redirect_stdout(output):
+        status = main(["--root", str(root), "check"])
+    return status, output.getvalue()
+
+
 def file_snapshot(root: Path) -> dict[str, bytes]:
     return {
         path.relative_to(root).as_posix(): path.read_bytes()
@@ -54,10 +73,13 @@ class DocumentationGovernanceCliTests(unittest.TestCase):
 
     def test_existing_project_pilot_uses_primary_current_sources_and_safe_projections(self) -> None:
         root = self.copied_fixture("existing_project")
+        # Both active fixture documents were verified on this date.
+        verified = date(2026, 8, 7)
+        last_fresh_day = verified + timedelta(days=90)
         before_check = file_snapshot(root)
-        checked = run_cli(root, "check")
-        self.assertEqual(checked.returncode, 0, checked.stderr + checked.stdout)
-        self.assertIn("DG-GENERATED", checked.stdout)
+        status, output = check_on(root, last_fresh_day)
+        self.assertEqual(status, 0, output)
+        self.assertIn("DG-GENERATED", output)
         self.assertEqual(file_snapshot(root), before_check, "check must be read-only")
 
         fixed = run_cli(root, "fix")
@@ -93,9 +115,14 @@ class DocumentationGovernanceCliTests(unittest.TestCase):
             self.assertNotIn("docs/adr/0001-retired-endpoint.md", projection)
             self.assertNotIn("docs/project_map/OPERATIONAL_NOTE.md", projection)
 
-        final_check = run_cli(root, "check")
-        self.assertEqual(final_check.returncode, 0, final_check.stderr + final_check.stdout)
-        self.assertIn("no findings", final_check.stdout)
+        status, output = check_on(root, last_fresh_day)
+        self.assertEqual(status, 0, output)
+        self.assertIn("no findings", output)
+
+        status, output = check_on(root, last_fresh_day + timedelta(days=1))
+        self.assertEqual(status, 0, output)
+        for document in ("docs/current_runtime.md", "specs/active/runtime_requirement.md"):
+            self.assertIn(f"WARNING DG-LAST-VERIFIED {document}: last_verified is older than 90 days", output)
 
     def test_placeholders_are_cli_failures(self) -> None:
         root = self.copied_fixture("existing_project")

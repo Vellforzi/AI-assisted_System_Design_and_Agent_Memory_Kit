@@ -100,6 +100,10 @@ Behavior:
 
 Use when the user asks to review, compare, inspect, audit lightly, diagnose, or reason without applying changes.
 
+For a defect with two plausible causes that would lead to different next actions,
+name both. Choose the smallest available observation that distinguishes them.
+State the outcome that would disprove the favored explanation.
+
 Allowed memory:
 
 - current state;

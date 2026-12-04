@@ -118,7 +118,9 @@ core repo-centric governance helper set.
 - `project_artifact_contract_oracle.py` validates strict schemas, examples, and cross-contract invariants.
 - `context_budget_audit.py` reports source/token budgets and caller-supplied baseline growth without retaining history.
 - `migrate_v38_artifact.py` prints a conservative v4 proposal and never overwrites a v3.8 source.
-- `generate_checksums.py` verifies `SHA256SUMS.txt` by default; `--write` explicitly regenerates it while excluding caches and the checksum file itself.
+- `generate_checksums.py` reports two results: integrity of the Git snapshot and differences between that snapshot and the working tree. A nonzero exit means at least one check failed. The default snapshot is the index. Use `--verify --revision <commit-or-tag>` in a checkout of a release to verify that release.
+- To update the package, stage the intended Kit files, run `python tools/generate_checksums.py --write` from the Kit directory, stage `SHA256SUMS.txt`, then run `python tools/generate_checksums.py --verify`. Writing refuses unstaged or nonignored untracked package changes. Review the manifest diff before committing.
+- Each entry is SHA-256 of the Git blob bytes, two spaces, a sorted UTF-8 package-relative path with `/`, and LF. The root manifest, Python bytecode and cache directories are excluded. Tracked binary files are hashed verbatim. Symlinks use their Git target bytes. Files outside the Kit directory are outside the check. This verifier requires a Git checkout. See the [migration record for the 11 historical entries](../../../docs/checksum-migration.md).
 
 ## v5 dependency-free helpers
 
